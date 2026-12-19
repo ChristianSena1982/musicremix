@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON — AI Remix Studio</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d42;--muted:#8d98b3;--text:#f4f6ff;--cyan:#57e6ff;--violet:#9b7bff;--pink:#ff5fb7;--green:#65edb1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1b1740 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#102d3a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:26px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:3px;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#080b13;font-size:20px;box-shadow:0 0 30px #57e6ff40}
+.pill{border:1px solid #35405b;background:#141a29;color:#b9c5df;padding:7px 12px;border-radius:30px;font-size:12px}
+.hero{margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-2px;margin:10px 0 12px}.gradient{background:linear-gradient(90deg,#fff 8%,var(--cyan) 48%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px;margin:0}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:linear-gradient(145deg,#151b2aee,#101522f2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}.panel h2{font-size:16px;margin:0 0 17px;display:flex;align-items:center;gap:9px}.step{color:var(--cyan);font-size:11px;letter-spacing:1px}
+.drop{border:1px dashed #465574;border-radius:16px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(135deg,#1c2940aa,#17182aaa);transition:.2s;cursor:pointer}.drop.drag{border-color:var(--cyan);background:#173044}.upload-icon{width:48px;height:48px;border-radius:15px;background:#25334c;display:grid;place-items:center;font-size:23px;margin-bottom:12px}.drop strong{font-size:15px}.drop small{color:var(--muted);margin-top:5px}.file-meta{display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1320;align-items:center;gap:12px}.file-meta.show{display:flex}.file-icon{font-size:22px}.file-info{min-width:0;flex:1}.file-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.file-info small{color:var(--muted)}.remove{border:0;background:transparent;color:#9da9c2;font-size:19px}
+.field{margin-top:19px}.field label{display:flex;justify-content:space-between;align-items:center;color:#c7d0e5;font-size:13px;font-weight:650;margin-bottom:9px}.field label span{color:var(--muted);font-weight:400;font-size:12px}
+textarea,select,input[type=text],input[type=url]{width:100%;border:1px solid #303a52;background:#0c1220;color:var(--text);border-radius:11px;padding:12px 13px;outline:none}textarea{resize:vertical;min-height:92px}textarea:focus,select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #57e6ff15}
+.styles{display:flex;flex-wrap:wrap;gap:8px}.style{border:1px solid #303a52;background:#141b2a;color:#aeb9d1;border-radius:30px;padding:8px 12px;font-size:12px;transition:.15s}.style.active{border-color:var(--cyan);background:#17313d;color:#d9faff;box-shadow:0 0 18px #57e6ff16}
+.range-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.range-wrap{background:#0d1320;border:1px solid #29334a;border-radius:12px;padding:12px}.range-wrap label{font-size:12px;color:#bfc9df;display:flex;justify-content:space-between;margin-bottom:8px}.range-wrap output{color:var(--cyan);font-weight:750}input[type=range]{width:100%;accent-color:var(--cyan)}
+.actions{display:flex;gap:10px;margin-top:20px}.primary{flex:1;border:0;border-radius:12px;padding:14px 18px;color:#071018;font-weight:850;background:linear-gradient(100deg,var(--cyan),#a1a0ff);box-shadow:0 8px 30px #57e6ff25}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{border:1px solid #39445e;border-radius:12px;padding:12px 15px;background:#171e2d;color:#d5def1}
+.note{font-size:11px;color:#8390aa;margin-top:12px}
+.side{display:flex;flex-direction:column;gap:18px}.visual{min-height:220px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#372c77 0,transparent 50%),linear-gradient(145deg,#151a2d,#101522);display:flex;align-items:center;justify-content:center;flex-direction:column}.orb{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#73efff 10%,#7662ed 40%,#251c53 70%);box-shadow:0 0 35px #6c72ff80,0 0 90px #57e6ff30;position:relative}.orb:after{content:"";position:absolute;inset:-15px;border:1px solid #8e9bff66;border-radius:50%;transform:scaleY(.35) rotate(-20deg)}.bars{display:flex;align-items:center;gap:4px;height:28px;margin-top:20px}.bars i{display:block;width:3px;border-radius:4px;background:linear-gradient(var(--cyan),var(--violet));height:var(--h);opacity:.8}.visual p{font-size:12px;color:#a6b3cf;letter-spacing:1px;margin:13px 0 0}
+.status{display:flex;align-items:center;gap:8px;color:#aebbd4;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.result-empty{border:1px solid #2a344b;background:#0d1320;border-radius:14px;padding:18px;text-align:center;color:#8794ad;font-size:13px}.result-empty b{display:block;color:#dce5f8;margin-bottom:5px}
+audio{width:100%;margin-top:12px;filter:invert(.88) hue-rotate(155deg) saturate(.7)}
+.config{font-size:12px;color:#98a6c2}.config input{margin-top:8px;font-size:12px}.config small{display:block;margin-top:7px;color:#7f8ba5;line-height:1.45}
+.footer{margin-top:25px;text-align:center;color:#67738d;font-size:11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202a3d;border:1px solid #3c4b68;color:#e8f1ff;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.visual{grid-row:span 2}}@media(max-width:560px){.app{padding:18px 14px 40px}.side{display:flex}.panel{padding:17px}.range-row{gap:9px}.hero h1{letter-spacing:-1.3px}header{margin-bottom:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">♫</div>NEON<span style="color:var(--cyan)">/</span>REMIX</div><div class="pill">✦ AI MUSIC LAB · BETA</div></header>
+<section class="hero"><div class="eyebrow">YOUR SOUND. REIMAGINED.</div><h1>Trasforma una traccia.<br><span class="gradient">Crea qualcosa di nuovo.</span></h1><p>Carica la tua canzone, scegli una direzione sonora e prepara il tuo remix. Il tuo prossimo sound parte da qui.</p></section>
+<div class="layout">
+<main class="panel">
+<h2><span class="step">01 /</span> Sorgente audio</h2>
+<div class="drop" id="drop">
+<div class="upload-icon">↑</div><strong>Trascina qui la tua canzone</strong><small>oppure clicca per scegliere un file · MP3, M4A (AI)</small>
+<input id="file" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" hidden>
+</div>
+<div class="file-meta" id="fileMeta"><div class="file-icon">🎵</div><div class="file-info"><b id="fileName">—</b><small id="fileSize">—</small></div><button class="remove" id="remove" title="Rimuovi file">×</button></div>
+<div class="field"><label>02 / Direzione musicale <span>Scegli uno stile</span></label>
+<div class="styles" id="styles">
+<button class="style active">Tech House</button><button class="style">Melodic Techno</button><button class="style">Afro House</button><button class="style">Phonk</button><button class="style">Drill</button><button class="style">Trap</button><button class="style">EDM</button><button class="style">Dubstep</button><button class="style">DnB</button><button class="style">Synthwave</button><button class="style">Lo-fi</button><button class="style">A tua idea</button>
+</div></div>
+<div class="field"><label>03 / Descrivi il tuo remix <span>Più dettagli = più direzione creativa</span></label><textarea id="prompt" placeholder="Es. Un remix club potente e ipnotico, kick profondo, basso pulsante, synth luminosi, build-up cinematografico e drop esplosivo. Mantieni riconoscibile la melodia originale..."></textarea></div>
+<div class="field range-row">
+<div class="range-wrap"><label for="bpm">BPM target <output id="bpmOut">128</output></label><input id="bpm" type="range" min="70" max="180" value="128"></div>
+<div class="range-wrap"><label for="energy">Energia <output id="energyOut">80%</output></label><input id="energy" type="range" min="0" max="100" value="80"></div>
+</div>
+<div class="field"><label for="duration">Durata desiderata</label><select id="duration"><option value="auto">Automatica (consigliata)</option><option value="30">30 secondi · teaser</option><option value="60">1 minuto · preview</option><option value="120">2 minuti</option><option value="180">3 minuti</option><option value="full">Brano completo (se supportato)</option></select></div>
+<div class="actions"><button class="primary" id="generate">✦ GENERA IL MIO REMIX</button><button class="secondary" id="demo">Demo</button></div>
+<div class="note">La generazione AI richiede un endpoint compatibile configurato qui a destra. La modalità Demo applica effetti audio locali e non è un remix generato dall'AI.</div>
+</main>
+<aside class="side">
+<div class="panel visual"><div class="orb"></div><div class="bars" id="bars"></div><p>SHAPE YOUR SOUND</p></div>
+<div class="panel">
+<h2><span class="step">04 /</span> Il tuo risultato</h2>
+<div class="status"><span class="dot"></span><span id="status">Studio pronto</span></div>
+<div id="result" style="margin-top:14px"><div class="result-empty"><b>Il tuo remix apparirà qui</b>Carica una traccia e avvia la creazione.</div></div>
+</div>
+<div class="panel config">
+<h2>⚙ Connessione AI</h2>
+<label for="endpoint">URL endpoint del tuo backend</label>
+<input id="endpoint" type="url" value="/api/remix" placeholder="https://tuo-server.it/api/remix">
+<small>Il backend deve ricevere multipart/form-data con i campi: <code>audio</code>, <code>style</code>, <code>prompt</code>, <code>bpm</code>, <code>energy</code>, <code>duration</code>. Deve restituire audio binario oppure JSON con un campo <code>audio_url</code>. Non inserire chiavi API segrete in questa pagina.</small>
+</div>
+</aside>
+</div>
+<div class="footer">NEON REMIX STUDIO · Crea responsabilmente. Usa solo audio che hai il diritto di remixare.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let sourceFile=null, sourceUrl=null, resultUrl=null, audioContext=null, demoNodes=[];
+const drop=$('#drop'), fileInput=$('#file');
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+function setStatus(s){$('#status').textContent=s}
+function loadFile(f){if(!f)return;if(!f.type.startsWith('audio/')){toast('Scegli un file audio valido.');return}sourceFile=f;if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=URL.createObjectURL(f);$('#fileName').textContent=f.name;$('#fileSize').textContent=(f.size/1048576).toFixed(2)+' MB';$('#fileMeta').classList.add('show');drop.style.display='none';setStatus('Traccia caricata')}
+drop.addEventListener('click',()=>fileInput.click());fileInput.addEventListener('change',e=>loadFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('#remove').onclick=()=>{sourceFile=null;fileInput.value='';$('#fileMeta').classList.remove('show');drop.style.display='flex';setStatus('Studio pronto')};
+document.querySelectorAll('.style').forEach(b=>b.onclick=()=>{document.querySelectorAll('.style').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+$('#bpm').oninput=e=>$('#bpmOut').textContent=e.target.value;$('#energy').oninput=e=>$('#energyOut').textContent=e.target.value+'%';
+const bars=$('#bars');for(let i=0;i<34;i++){const el=document.createElement('i');el.style.setProperty('--h',(5+Math.random()*22)+'px');bars.append(el)}
+function selectedStyle(){return $('.style.active')?.textContent||'Tech House'}
+function settings(){return {style:selectedStyle(),prompt:$('#prompt').value,bpm:$('#bpm').value,energy:$('#energy').value,duration:$('#duration').value}}
+function showAudio(url,label){$('#result').innerHTML='';const box=document.createElement('div');box.className='result-empty';const b=document.createElement('b');b.textContent=label;box.append(b);const a=document.createElement('audio');a.controls=true;a.src=url;a.style.width='100%';const link=document.createElement('a');link.href=url;link.download='neon-remix.wav';link.textContent='↓ Scarica il remix';link.style.cssText='display:inline-block;margin-top:12px;color:#70eaff;text-decoration:none;font-weight:700';box.append(a,link);$('#result').append(box)}
+$('#generate').onclick=async()=>{if(!sourceFile){toast('Prima carica una canzone.');return}const endpoint=$('#endpoint').value.trim();if(!endpoint){toast('Aggiungi l’URL del backend AI nella sezione Connessione AI.');$('#endpoint').focus();return}
+const btn=$('#generate');btn.disabled=true;btn.textContent='⏳ INVIO…';setStatus('Caricamento traccia…');$('#result').innerHTML='<div class="result-empty"><b>Preparazione remix</b>Sto inviando la tua traccia al motore AI.</div>';
+try{const fd=new FormData();fd.append('audio',sourceFile);Object.entries(settings()).forEach(([k,v])=>fd.append(k,v));const res=await fetch(endpoint,{method:'POST',body:fd});const payload=await res.json();if(!res.ok)throw new Error(payload.error||'Errore di caricamento');if(!payload.job_id)throw new Error('Il backend non ha restituito job_id.');
+const base=endpoint.replace(/\/$/,'');let done=false;const started=Date.now();btn.textContent='⏳ AI AL LAVORO…';setStatus('Generazione AI in corso');
+while(!done){if(Date.now()-started>15*60*1000)throw new Error('Tempo di attesa superato. Controlla il backend Render.');await new Promise(r=>setTimeout(r,5000));const check=await fetch(base+'/'+encodeURIComponent(payload.job_id));const job=await check.json();if(!check.ok)throw new Error(job.error||'Impossibile controllare il job');if(job.status==='failed')throw new Error(job.error||'Generazione fallita');if(job.status==='completed'&&job.audio_url){const audioRes=await fetch(base+'/'+encodeURIComponent(payload.job_id)+'/audio');if(!audioRes.ok)throw new Error('Non riesco a scaricare il remix.');const blob=await audioRes.blob();if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);showAudio(resultUrl,'✦ Remix AI pronto');setStatus('Remix completato');done=true}else{setStatus('AI in elaborazione…');$('#result').innerHTML='<div class="result-empty"><b>La tua musica sta prendendo forma…</b>La generazione AI può richiedere alcuni minuti. Puoi lasciare aperta questa pagina.</div>'}}}
+catch(err){$('#result').innerHTML='<div class="result-empty"><b>Non sono riuscito a generare il remix</b></div>';setStatus('Errore di generazione');toast(err.message)}
+finally{btn.disabled=false;btn.textContent='✦ GENERA IL MIO REMIX'}};
+$('#demo').onclick=async()=>{if(!sourceFile){toast('Carica prima una canzone per ascoltare la demo.');return}try{if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();const audio=new Audio(sourceUrl);audio.crossOrigin='anonymous';const source=audioContext.createMediaElementSource(audio);const filter=audioContext.createBiquadFilter();filter.type='lowshelf';filter.frequency.value=150;filter.gain.value=Number($('#energy').value)/15;const delay=audioContext.createDelay();delay.delayTime.value=.22;const feedback=audioContext.createGain();feedback.gain.value=.12;const wet=audioContext.createGain();wet.gain.value=.18;const master=audioContext.createGain();master.gain.value=.85;source.connect(filter);filter.connect(master);filter.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(wet);wet.connect(master);master.connect(audioContext.destination);audio.play();setStatus('Demo effetti locali in riproduzione');$('#result').innerHTML='<div class="result-empty"><b>Demo audio live</b>Ascolta la traccia con bass boost e delay. Non è un remix AI e non viene esportata.</div>';const a=document.createElement('audio');a.controls=true;a.src=sourceUrl;a.style.width='100%';a.onplay=()=>audio.play();a.onpause=()=>audio.pause();$('#result').append(a);toast('Demo attiva: bass boost + delay.')}catch(e){toast('Il browser non ha potuto avviare la demo audio: '+e.message)}};
+</script>
+</body></html>
